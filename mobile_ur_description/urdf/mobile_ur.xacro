@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="mobile_ur5">
+
+  <xacro:include filename="$(find ur_description)/urdf/inc/ur_macro.xacro"/>
+
+  <link name="world"/>
+
+  <link name="base_x_link"/>
+  <joint name="base_x_joint" type="prismatic">
+    <parent link="world"/>
+    <child link="base_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-10.0" upper="10.0" effort="100.0" velocity="2.0"/>
+  </joint>
+
+  <link name="base_y_link"/>
+  <joint name="base_y_joint" type="prismatic">
+    <parent link="base_x_link"/>
+    <child link="base_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-10.0" upper="10.0" effort="100.0" velocity="2.0"/>
+  </joint>
+
+  <link name="mobile_base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.0 0.6 0.5"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.0 0.6 0.5"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="50.0"/>
+      <origin xyz="0 0 0"/>
+      <inertia ixx="3.0" ixy="0.0" ixz="0.0" iyy="5.0" iyz="0.0" izz="6.0"/>
+    </inertial>
+  </link>
+
+  <joint name="base_yaw_joint" type="continuous">
+    <parent link="base_y_link"/>
+    <child link="mobile_base_link"/>
+    <axis xyz="0 0 1"/>
+    <origin xyz="0 0 0.25" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:ur_robot
+    prefix=""
+    joint_limits_parameters_file="$(find ur_description)/config/ur5/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur_description)/config/ur5/default_kinematics.yaml"
+    physical_parameters_file="$(find ur_description)/config/ur5/physical_parameters.yaml"
+    visual_parameters_file="$(find ur_description)/config/ur5/visual_parameters.yaml" />
+
+  <joint name="arm_mount_joint" type="fixed">
+    <parent link="mobile_base_link" />
+    <child link="base_link" />
+    <origin xyz="0.35 0.0 0.25" rpy="0 0 0" />
+  </joint>
+
+</robot>
