@@ -64,4 +64,47 @@
     <origin xyz="0.35 0.0 0.25" rpy="0 0 0" />
   </joint>
 
+  <material name="flashlight_color">
+    <color rgba="0.2 0.2 0.2 1"/>
+  </material>
+
+  <material name="light_yellow">
+    <color rgba="1.0 1.0 0.0 0.3"/>
+  </material>
+
+  <link name="flashlight">
+    <visual>
+      <geometry>
+        <mesh filename="package://mobile_ur_description/meshes/cylinder.stl"/>
+      </geometry>
+      <material name="flashlight_color"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://mobile_ur_description/meshes/cylinder.stl"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="flashlight_joint" type="fixed">
+    <parent link="tool0"/>
+    <child link="flashlight"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <link name="light_beam">
+    <visual>
+      <geometry>
+        <mesh filename="package://mobile_ur_description/meshes/cone.stl" scale="0.03 0.03 0.03"/>
+      </geometry>
+      <material name="light_yellow"/>
+    </visual>
+    </link>
+
+  <joint name="light_beam_joint" type="fixed">
+    <parent link="flashlight"/>
+    <child link="light_beam"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
 </robot>

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.6)
+cmake_minimum_required(VERSION 3.1.3)
 project(mobile_ur_moveit_config)
 
 find_package(catkin REQUIRED)

@@ -14,6 +14,10 @@ controller_list:
       - wrist_1_joint
       - wrist_2_joint
       - wrist_3_joint
+  - name: fake_endeffector_controller
+    type: $(arg fake_execution_type)
+    joints:
+      []
   - name: fake_whole_robot_controller
     type: $(arg fake_execution_type)
     joints:
@@ -26,8 +30,22 @@ controller_list:
       - wrist_1_joint
       - wrist_2_joint
       - wrist_3_joint
-initial:  # Define initial robot poses per group
+  - name: fake_whole_robot_with_flashlight_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - base_x_joint
+      - base_y_joint
+      - base_yaw_joint
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+initial:  # Define initial robot poses.
   - group: manipulator
     pose: vertical
   - group: whole_robot
+    pose: vertical
+  - group: whole_robot_with_flashlight
     pose: vertical
